@@ -1,5 +1,5 @@
 // ==========================================
-// LUDO PLAYABLE GAME LOGIC
+// LUDO VERSE GAME LOGIC
 // ==========================================
 
 // --- SOUND SYNTHESIS (WEB AUDIO API) ---
