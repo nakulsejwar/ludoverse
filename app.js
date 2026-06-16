@@ -182,10 +182,10 @@ const YARD_POCKETS = {
 };
 
 const STAR_CELLS = [
-  { r: 6, c: 2 },
-  { r: 2, c: 8 },
-  { r: 8, c: 12 },
-  { r: 12, c: 6 }
+  { r: 2, c: 6 },
+  { r: 6, c: 12 },
+  { r: 12, c: 8 },
+  { r: 8, c: 2 }
 ];
 
 function isCellSafe(r, c) {
