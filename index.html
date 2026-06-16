@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ludo Playable - Battle the Computer & Friends</title>
+  <meta name="description" content="Play Ludo in your browser! Custom match setups: vs AI, 1v1, 1v1v1, 1v1v1v1, or 2v2 team matches with rich visual aesthetics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Utility Bar -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-accent">LUDO</span> Playable
+      </div>
+      <div class="header-controls">
+        <button id="toggle-sound-btn" class="icon-btn" title="Toggle Sound">
+          <svg class="sound-on-icon" viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2 0L7 7H3v10h4l5 4V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+          </svg>
+          <svg class="sound-off-icon hidden" viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M4.34 2.93L2.93 4.34 7.29 8.7H3v6.6h4.4l4.6 3.68V13.1l4.44 4.44c-.7.54-1.48.96-2.34 1.21v2.04c1.4-.35 2.68-1.05 3.76-2.02l2.36 2.36 1.41-1.41L4.34 2.93zM12 4.12v4.88L9.12 6.12 12 4.12zM19 12c0-2.82-1.63-5.26-4-6.43v2.09c1.24.87 2 2.34 2 3.97 0 .54-.09 1.05-.26 1.54l1.52 1.52c.47-.93.74-1.98.74-3.12zm-3-6.43c.96.48 1.76 1.21 2.3 2.1l1.5-1.5c-.79-1.28-1.93-2.31-3.28-2.97v2.37z"/>
+          </svg>
+        </button>
+        <button id="toggle-rules-btn" class="text-btn">Rules</button>
+      </div>
+    </header>
+
+    <!-- SETUP SCREEN -->
+    <main id="setup-screen" class="screen active">
+      <div class="setup-card glass-panel">
+        <h1 class="setup-title">Game Setup</h1>
+        <p class="setup-subtitle">Configure your player slots and match format</p>
+
+        <!-- Mode Select -->
+        <div class="setup-section">
+          <label class="section-label">Select Match Format</label>
+          <div class="mode-options">
+            <button class="mode-btn active" data-mode="1v1">
+              <span class="mode-name">1 vs 1</span>
+              <span class="mode-desc">2 Players • Free-For-All</span>
+            </button>
+            <button class="mode-btn" data-mode="1v1v1">
+              <span class="mode-name">1 vs 1 vs 1</span>
+              <span class="mode-desc">3 Players • Free-For-All</span>
+            </button>
+            <button class="mode-btn" data-mode="1v1v1v1">
+              <span class="mode-name">4 Players</span>
+              <span class="mode-desc">4 Players • Free-For-All</span>
+            </button>
+            <button class="mode-btn" data-mode="2v2">
+              <span class="mode-name">2 vs 2</span>
+              <span class="mode-desc">4 Players • Teams (Red+Yellow vs Green+Blue)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Players Config Grid -->
+        <div class="setup-section">
+          <label class="section-label">Configure Players</label>
+          <div class="players-config-grid">
+            <!-- Red Player -->
+            <div class="player-config-card border-red" data-color="red">
+              <div class="player-color-header bg-red">
+                <span class="color-dot bg-red-dot"></span>
+                <span class="color-name">Red Player</span>
+              </div>
+              <div class="player-type-selector">
+                <button class="type-btn active" data-type="human">Player</button>
+                <button class="type-btn" data-type="computer">Computer</button>
+                <button class="type-btn disabled-type-btn" data-type="disabled">Disabled</button>
+              </div>
+              <div class="team-badge badge-team1 hidden">Team A</div>
+            </div>
+
+            <!-- Green Player -->
+            <div class="player-config-card border-green" data-color="green">
+              <div class="player-color-header bg-green">
+                <span class="color-dot bg-green-dot"></span>
+                <span class="color-name">Green Player</span>
+              </div>
+              <div class="player-type-selector">
+                <button class="type-btn" data-type="human">Player</button>
+                <button class="type-btn active" data-type="computer">Computer</button>
+                <button class="type-btn disabled-type-btn" data-type="disabled">Disabled</button>
+              </div>
+              <div class="team-badge badge-team2 hidden">Team B</div>
+            </div>
+
+            <!-- Yellow Player -->
+            <div class="player-config-card border-yellow" data-color="yellow">
+              <div class="player-color-header bg-yellow">
+                <span class="color-dot bg-yellow-dot"></span>
+                <span class="color-name">Yellow Player</span>
+              </div>
+              <div class="player-type-selector">
+                <button class="type-btn" data-type="human">Player</button>
+                <button class="type-btn active" data-type="computer">Computer</button>
+                <button class="type-btn disabled-type-btn" data-type="disabled">Disabled</button>
+              </div>
+              <div class="team-badge badge-team1 hidden">Team A</div>
+            </div>
+
+            <!-- Blue Player -->
+            <div class="player-config-card border-blue" data-color="blue">
+              <div class="player-color-header bg-blue">
+                <span class="color-dot bg-blue-dot"></span>
+                <span class="color-name">Blue Player</span>
+              </div>
+              <div class="player-type-selector">
+                <button class="type-btn" data-type="human">Player</button>
+                <button class="type-btn active" data-type="computer">Computer</button>
+                <button class="type-btn disabled-type-btn" data-type="disabled">Disabled</button>
+              </div>
+              <div class="team-badge badge-team2 hidden">Team B</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="start-game-btn" class="primary-btn glow-effect">Start Match</button>
+      </div>
+    </main>
+
+    <!-- GAME SCREEN -->
+    <main id="game-screen" class="screen">
+      <div class="game-layout">
+        <!-- Main Board Column -->
+        <div class="board-column">
+          <div class="board-wrapper glass-panel">
+            <div id="board-container" class="board-container">
+              <!-- Grid cells and tokens will be inserted dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls & Dashboard Column -->
+        <div class="control-column">
+          <!-- Turn HUD Card -->
+          <div class="hud-card glass-panel">
+            <div class="turn-indicator">
+              <span class="turn-dot"></span>
+              <span id="turn-message">Red's Turn</span>
+            </div>
+
+            <!-- 3D Dice Area -->
+            <div class="dice-container-wrapper">
+              <div id="dice-container" class="dice-container">
+                <div id="dice" class="dice show-1">
+                  <div class="dice-face front" data-value="1">
+                    <span class="dot center"></span>
+                  </div>
+                  <div class="dice-face back" data-value="6">
+                    <span class="dot top-left"></span>
+                    <span class="dot top-right"></span>
+                    <span class="dot middle-left"></span>
+                    <span class="dot middle-right"></span>
+                    <span class="dot bottom-left"></span>
+                    <span class="dot bottom-right"></span>
+                  </div>
+                  <div class="dice-face right" data-value="2">
+                    <span class="dot top-left"></span>
+                    <span class="dot bottom-right"></span>
+                  </div>
+                  <div class="dice-face left" data-value="5">
+                    <span class="dot top-left"></span>
+                    <span class="dot top-right"></span>
+                    <span class="dot center"></span>
+                    <span class="dot bottom-left"></span>
+                    <span class="dot bottom-right"></span>
+                  </div>
+                  <div class="dice-face top" data-value="3">
+                    <span class="dot top-left"></span>
+                    <span class="dot center"></span>
+                    <span class="dot bottom-right"></span>
+                  </div>
+                  <div class="dice-face bottom" data-value="4">
+                    <span class="dot top-left"></span>
+                    <span class="dot top-right"></span>
+                    <span class="dot bottom-left"></span>
+                    <span class="dot bottom-right"></span>
+                  </div>
+                </div>
+              </div>
+              <button id="roll-dice-btn" class="roll-btn glow-effect">Roll Dice</button>
+            </div>
+
+            <div id="roll-result-badge" class="roll-badge hidden">6</div>
+          </div>
+
+          <!-- Player Cards HUD -->
+          <div class="hud-card glass-panel flex-grow">
+            <h3 class="panel-title">Standings & Tokens</h3>
+            <div class="player-hud-list">
+              <!-- Dynamically populated HUD elements -->
+              <div class="hud-player-item item-red active-turn-item" id="hud-red">
+                <div class="hud-avatar bg-red-dot"></div>
+                <div class="hud-info">
+                  <span class="hud-name">Red (Player)</span>
+                  <div class="hud-progress-bar">
+                    <div class="hud-progress-fill bg-red" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="hud-home-count">0/4 Home</div>
+              </div>
+              <div class="hud-player-item item-green" id="hud-green">
+                <div class="hud-avatar bg-green-dot"></div>
+                <div class="hud-info">
+                  <span class="hud-name">Green (Computer)</span>
+                  <div class="hud-progress-bar">
+                    <div class="hud-progress-fill bg-green" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="hud-home-count">0/4 Home</div>
+              </div>
+              <div class="hud-player-item item-yellow" id="hud-yellow">
+                <div class="hud-avatar bg-yellow-dot"></div>
+                <div class="hud-info">
+                  <span class="hud-name">Yellow (Computer)</span>
+                  <div class="hud-progress-bar">
+                    <div class="hud-progress-fill bg-yellow" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="hud-home-count">0/4 Home</div>
+              </div>
+              <div class="hud-player-item item-blue" id="hud-blue">
+                <div class="hud-avatar bg-blue-dot"></div>
+                <div class="hud-info">
+                  <span class="hud-name">Blue (Computer)</span>
+                  <div class="hud-progress-bar">
+                    <div class="hud-progress-fill bg-blue" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="hud-home-count">0/4 Home</div>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="game-action-controls">
+              <button id="exit-game-btn" class="secondary-btn text-red">Exit Match</button>
+              <button id="reset-game-btn" class="secondary-btn">Restart</button>
+            </div>
+          </div>
+
+          <!-- Message Log -->
+          <div class="hud-card glass-panel message-log-panel">
+            <h3 class="panel-title">Match Log</h3>
+            <div id="message-log" class="message-log">
+              <div class="log-entry system">Match started! Red rolls first.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RULES MODAL -->
+    <div id="rules-modal" class="modal-overlay hidden">
+      <div class="modal-card glass-panel">
+        <h2 class="modal-title">Ludo Game Rules</h2>
+        <div class="modal-content">
+          <p><strong>1. Objective:</strong> Race all 4 of your tokens from your yard to the home triangle in the center of the board.</p>
+          <p><strong>2. Rolling a 6:</strong> You must roll a 6 to deploy a token from your yard to the starting space. Rolling a 6 also grants you an extra roll.</p>
+          <p><strong>3. Safe Spaces:</strong> Spaces marked with star emblems and starting spaces of each player are safe zones. Tokens on safe spaces cannot be captured.</p>
+          <p><strong>4. Capturing:</strong> If you land on a space occupied by an opponent's token (outside safe spaces), their token is captured and sent back to their yard, and you get an extra roll!</p>
+          <p><strong>5. 2v2 Team Play:</strong> In 2v2, Red and Yellow are Team A, and Green and Blue are Team B. You cannot capture your teammate's tokens. Team A wins when both Red and Yellow get all 8 tokens home!</p>
+        </div>
+        <button id="close-rules-btn" class="primary-btn">Close Rules</button>
+      </div>
+    </div>
+
+    <!-- WIN MODAL -->
+    <div id="win-modal" class="modal-overlay hidden">
+      <div class="modal-card glass-panel victory-card">
+        <h2 class="modal-title victory-title">🏆 Victory! 🏆</h2>
+        <div id="win-message" class="victory-message">Red has won the match!</div>
+        <button id="win-play-again-btn" class="primary-btn glow-effect">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
